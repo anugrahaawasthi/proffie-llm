@@ -1,0 +1,24 @@
+{
+  "name": "proffie-llm",
+  "version": "1.0.0",
+  "description": "",
+  "main": "base-library-7-3-2-13p.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anugrahaawasthi/proffie-llm.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/anugrahaawasthi/proffie-llm/issues"
+  },
+  "homepage": "https://github.com/anugrahaawasthi/proffie-llm#readme",
+  "dependencies": {
+    "jsdom": "^29.0.1"
+  }
+}

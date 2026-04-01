@@ -3,6 +3,17 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+node_modules
+styles/
+dataset.jsonl
+.DS_Store
+
+# Auto-downloaded fett263 site files (fetched by generate_styles.js)
+.cache/
+page.html
+library-7-3-2-18p.js
+base-library-7-3-2-13p.js
+
 # C extensions
 *.so
 
