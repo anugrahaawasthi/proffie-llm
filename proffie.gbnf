@@ -1,0 +1,28 @@
+# ProffieOS StylePtr grammar for constrained decoding
+#
+# Covers the full recursive template structure produced by the fett263 style library.
+# Enforces: balanced <>, valid identifier/integer syntax, scoped enums (SaberBase::*).
+#
+# Usage:
+#   llama-cli -m model.gguf --grammar-file proffie.gbnf -p "Ahsoka Tano blade..."
+#   from llama_cpp import LlamaGrammar; LlamaGrammar.from_file("proffie.gbnf")
+
+root ::= "StylePtr<" value ">()"
+
+# A value is either an integer literal or a name (identifier with optional suffix)
+value ::= integer | name
+
+# A name is an identifier optionally followed by a scoped qualifier or template args
+name ::= identifier suffix?
+
+suffix ::= "::" identifier
+         | "<" value-list? ">"
+
+# Comma-separated list of values (no spaces — fett263 output is compact)
+value-list ::= value ("," value)*
+
+# Integers: optional leading minus, one or more digits
+integer ::= "-"? [0-9]+
+
+# Identifiers: start with a letter, continue with letters/digits/underscores
+identifier ::= [a-zA-Z] [a-zA-Z0-9_]*
